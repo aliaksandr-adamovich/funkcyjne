@@ -35,6 +35,12 @@ object MinimalApplication extends cask.MainRoutes {
     ujson.Obj("result" -> ujson.Arr.from(res.map(ujson.Num(_))))
   }
 
+  def setHead[A](xs: List[A], x: A): List[A] = x :: xs
+
+  @cask.postJson("/set-head")
+  def setHeadEndpoint(values: Seq[Double], value: Double): ujson.Value =
+    ujson.Obj("result" -> ujson.Arr.from(setHead(values.toList, value).map(ujson.Num(_))))
+
   @cask.get("/")
   def ping() = "ok"
 
