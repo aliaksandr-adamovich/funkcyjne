@@ -41,6 +41,16 @@ object MinimalApplication extends cask.MainRoutes {
   def setHeadEndpoint(values: Seq[Double], value: Double): ujson.Value =
     ujson.Obj("result" -> ujson.Arr.from(setHead(values.toList, value).map(ujson.Num(_))))
 
+  def insertAt[A](xs: List[A], idx: Int, x: A): List[A] = {
+    require(idx >= 0 && idx <= xs.length, s"Index $idx out of 0..${xs.length}")
+    val (l, r) = xs.splitAt(idx)
+    l ::: (x :: r)
+  }
+
+  @cask.postJson("/insert-at")
+  def insertAtEndpoint(values: Seq[Double], index: Int, value: Double): ujson.Value =
+    ujson.Obj("result" -> ujson.Arr.from(insertAt(values.toList, index, value).map(ujson.Num(_))))
+
   @cask.get("/")
   def ping() = "ok"
 
