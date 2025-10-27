@@ -51,6 +51,13 @@ object MinimalApplication extends cask.MainRoutes {
   def insertAtEndpoint(values: Seq[Double], index: Int, value: Double): ujson.Value =
     ujson.Obj("result" -> ujson.Arr.from(insertAt(values.toList, index, value).map(ujson.Num(_))))
 
+  @cask.postJson("/squares2")
+  def squares2Endpoint(a: Seq[Double], b: Seq[Double]): ujson.Value = {
+    require(a.length == b.length, "Lists must have equal length")
+    val rows = a.zip(b).map { case (x, y) => ujson.Arr(ujson.Num(x * x), ujson.Num(y * y)) }
+    ujson.Obj("result" -> ujson.Arr.from(rows))
+  }
+
   @cask.get("/")
   def ping() = "ok"
 
