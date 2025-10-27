@@ -20,6 +20,21 @@ object MinimalApplication extends cask.MainRoutes {
     ujson.Obj("sorted" -> isSorted(values)(cmp))
   }
 
+  def reduce3to2[A, B, C, D](f: (A, B, C) => D): ((A, B), C) => D = {
+    case ((a, b), c) => f(a, b, c)
+  }
+
+  @cask.postJson("/sum3")
+  def sum3Endpoint(a: Seq[Double], b: Seq[Double], c: Seq[Double]): ujson.Value = {
+    require(a.length == b.length && b.length == c.length, "All lists must have equal length")
+    val sum3 = (x: Double, y: Double, z: Double) => x + y + z
+    val sum2 = reduce3to2(sum3)
+    val ab = a.zip(b)
+    val abc = ab.zip(c)
+    val res = abc.map { case (pair, z) => sum2(pair, z) }
+    ujson.Obj("result" -> ujson.Arr.from(res.map(ujson.Num(_))))
+  }
+
   @cask.get("/")
   def ping() = "ok"
 
