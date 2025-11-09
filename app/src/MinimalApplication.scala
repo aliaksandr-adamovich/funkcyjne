@@ -80,6 +80,14 @@ object MinimalApplication extends cask.MainRoutes {
     ujson.Obj("result" -> ujson.Arr.from(result.map(ujson.Num(_))))
   }
 
+  @cask.postJson("/fold-left")
+  def foldLeftEndpoint(values: Seq[Double], init: Double): ujson.Value = {
+    val list = MyList(values)
+    val result = MyList.foldLeft(list, init)(_ + _)
+    ujson.Obj("result" -> ujson.Num(result))
+  }
+
+
   @cask.get("/")
   def ping() = "ok"
 

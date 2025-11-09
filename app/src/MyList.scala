@@ -50,4 +50,8 @@ object MyList {
     case MyNil => b
     case MyCons(h, t) => MyCons(h, concatenate(t, b))
   }
+
+  def foldLeft[A, B](list: MyList[A], z: B)(f: (B, A) => B): B =
+    list.foldLeft(z)(f)
+
 }
