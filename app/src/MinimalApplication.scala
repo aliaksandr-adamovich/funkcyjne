@@ -73,6 +73,12 @@ object MinimalApplication extends cask.MainRoutes {
     ujson.Obj("result" -> ujson.Arr.from(result.map(ujson.Num(_))))
   }
 
+  @cask.postJson("/drop-while")
+  def dropWhileEndpoint(values: Seq[Double], threshold: Double): ujson.Value = {
+    val list = MyList(values)
+    val result = list.dropWhile(_ < threshold).toScalaList
+    ujson.Obj("result" -> ujson.Arr.from(result.map(ujson.Num(_))))
+  }
 
   @cask.get("/")
   def ping() = "ok"
