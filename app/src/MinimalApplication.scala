@@ -87,6 +87,13 @@ object MinimalApplication extends cask.MainRoutes {
     ujson.Obj("result" -> ujson.Num(result))
   }
 
+  @cask.postJson("/concat")
+  def concatEndpoint(a: Seq[Double], b: Seq[Double]): ujson.Value = {
+    val listA = MyList(a)
+    val listB = MyList(b)
+    val result = MyList.concatenate(listA, listB).toScalaList
+    ujson.Obj("result" -> ujson.Arr.from(result.map(ujson.Num(_))))
+  }
 
   @cask.get("/")
   def ping() = "ok"
