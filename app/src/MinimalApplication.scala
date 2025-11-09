@@ -2,6 +2,7 @@ package app
 
 import cask.*
 import scala.annotation.tailrec
+import app.{MyList, MyNil, MyCons}
 
 object MinimalApplication extends cask.MainRoutes {
 
@@ -57,6 +58,14 @@ object MinimalApplication extends cask.MainRoutes {
     val rows = a.zip(b).map { case (x, y) => ujson.Arr(ujson.Num(x * x), ujson.Num(y * y)) }
     ujson.Obj("result" -> ujson.Arr.from(rows))
   }
+
+  @cask.postJson("/tail")
+  def tailEndpoint(values: Seq[Double]): ujson.Value = {
+    val list = MyList(values)
+    val result = list.tail.toScalaList
+    ujson.Obj("result" -> ujson.Arr.from(result.map(ujson.Num(_))))
+  }
+
 
   @cask.get("/")
   def ping() = "ok"
