@@ -24,4 +24,25 @@ oraz który zawiera paczki:
 
 
 
+**Zadanie 3** Struktury danych
+
+Do zadania 1 należy dodać kilka nowych endpointów, które:
+
+:white_check_mark: 3.0 zwrócą wynik funkcji tail, która usuwa pierwszy element z listy
+(parameter); należy rozważyć przypadek Nil jako parametr [Link do commita](https://github.com/aliaksandr-adamovich/funkcyjne/pull/2/commits/bdaade089ce4b8508ed552407e7bd00b82be7422)
+
+:white_check_mark: 3.5 zwróci wynik funkcji drop, która usuwa n elementów z listy
+dwukierunkowej [Link do commita](https://github.com/aliaksandr-adamovich/funkcyjne/pull/2/commits/dee25703cbf660d9211da2fa13f868d1d1d197d8)
+
+:white_check_mark: 4.0 zwróci wynik funkcji dropWhile, która usuwa n elementów z listy
+dwukierunkowej, które spełniają warunek funkcji (parametr); należy
+wykorzystać podejście pattern match
+[Link do commita](https://github.com/aliaksandr-adamovich/funkcyjne/pull/2/commits/b439739d6bdebc26d8e83cc65ef96f37a720f340)
+
+:white_check_mark: 4.5 zwróci wynik funkcji foldLeft wykorzystując do tego companion
+object [Link do commita](https://github.com/aliaksandr-adamovich/funkcyjne/pull/2/commits/39ba9d1660e3e09c6488c2e444b1c93ce23ce3fd)
+
+:white_check_mark: 5.0 zwróci wynik funkcji concatenate na dwóch listach (parametry),
+która zwraca jedną listę
+[Link do commita](https://github.com/aliaksandr-adamovich/funkcyjne/pull/2/commits/ed984579d9083d5e418328519b6f23552a53cca9)
 
