@@ -11,7 +11,16 @@
 
 :white_check_mark: 5.0 Zaimplementuj funkcję, która policzy kwadrat liczb z dwóch list (po wierszach) za pomocą funkcji map oraz funkcji anonimowej [Link do commita 5](https://github.com/aliaksandr-adamovich/funkcyjne/commit/5990aeceb7fe58293288577d78752399d13416c3)
 
+**Zadanie 2** Docker
+Stwórz obraz dockerowy, który bazuje na najnowszej wersji Ubuntu LTS
+oraz który zawiera paczki:
+- Java 8
+- Python 3
+- Scala (dowolna wersja)
+- sbt
+- vim
 
+:white_check_mark: [Link do commita ](https://github.com/aliaksandr-adamovich/funkcyjne/pull/1/commits/8c33891e748cabeed8de35b7f13e0ad2277e56cf)
 
 
 
