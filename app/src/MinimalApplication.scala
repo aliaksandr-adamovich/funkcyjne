@@ -66,6 +66,13 @@ object MinimalApplication extends cask.MainRoutes {
     ujson.Obj("result" -> ujson.Arr.from(result.map(ujson.Num(_))))
   }
 
+  @cask.postJson("/drop")
+  def dropEndpoint(values: Seq[Double], n: Int): ujson.Value = {
+    val list = MyList(values)
+    val result = list.drop(n).toScalaList
+    ujson.Obj("result" -> ujson.Arr.from(result.map(ujson.Num(_))))
+  }
+
 
   @cask.get("/")
   def ping() = "ok"
