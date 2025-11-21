@@ -46,3 +46,31 @@ object [Link do commita](https://github.com/aliaksandr-adamovich/funkcyjne/pull/
 która zwraca jedną listę
 [Link do commita](https://github.com/aliaksandr-adamovich/funkcyjne/pull/2/commits/ed984579d9083d5e418328519b6f23552a53cca9)
 
+
+
+
+
+
+**Zadanie 4** Typ opcjonalny
+
+Należy wykorzystać typ opcjonalny i rozszerzyć endpointy o endpoint,
+który:
+
+:white_check_mark: 3.0 zwróci taki sam wynik jak zad.1 4.5 ale wykorzysta typ opcjonalny [Link do commita](https://github.com/aliaksandr-adamovich/funkcyjne/pull/3/commits/e75ea5f9a1e628f2667ea679b6dc53b82b4c4b80)
+
+:white_check_mark: 3.5 zwroci wariancję z listy; do implementacji wykorzystać należy typ
+opcjonalny [Link do commita](https://github.com/aliaksandr-adamovich/funkcyjne/pull/3/commits/f1d5c2b0d368c943a838bfdaec467817b898ed63)
+
+:white_check_mark: 4.0 zwróci listę (option), która jest wynikiem połączenia dwóch list
+(option); w przypadku gdy jedna z list jest None, funkcja powinna
+zwrócić None [Link do commita](https://github.com/aliaksandr-adamovich/funkcyjne/pull/3/commits/bccc06e527f736513257906070113a6c7e9c9096)
+
+
+:white_check_mark: 4.5 zwróci listę za pomocą metody mojeMap[A,B,C](a: Option[A], b:
+Option[B])(f:(A,B)=>C):Option[C]; należy wykorzystać metodę flatMap
+oraz map [Link do commita](https://github.com/aliaksandr-adamovich/funkcyjne/pull/3/commits/edbcb8dda54d2f9ea513cdb0527e1cd5ea908318)
+
+:white_check_mark: 5.0 zwróci taki średnią (mean) z listy zwracając Either [Link do commita](https://github.com/aliaksandr-adamovich/funkcyjne/pull/3/commits/259ad3e9a9d695ad53773f3b4150ea44439741fb)
+
+
+
