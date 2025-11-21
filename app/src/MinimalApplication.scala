@@ -127,6 +127,17 @@ object MinimalApplication extends cask.MainRoutes {
     }
   }
 
+  def meanEither(xs: Seq[Double]): Either[String, Double] =
+    if (xs.isEmpty) Left("Empty list")
+    else Right(xs.sum / xs.length)
+
+  @cask.postJson("/mean-either")
+  def meanEitherEndpoint(values: Seq[Double]): ujson.Value = {
+    meanEither(values) match {
+      case Right(mean) => ujson.Obj("result" -> ujson.Num(mean))
+      case Left(error) => ujson.Obj("error" -> ujson.Str(error))
+    }
+  }
 
   @cask.get("/")
   def ping() = "ok"
