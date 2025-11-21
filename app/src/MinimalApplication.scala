@@ -58,6 +58,23 @@ object MinimalApplication extends cask.MainRoutes {
     ujson.Obj("result" -> ujson.Arr.from(rows))
   }
 
+
+  def safeAppend[A](xs: List[A], idx: Int, x: A): Option[List[A]] =
+    if (idx >= 0 && idx <= xs.length)
+      Some(xs.take(idx) ++ (x :: xs.drop(idx)))
+    else None
+
+  @cask.postJson("/safe-append")
+  def safeAppendEndpoint(values: Seq[Double], index: Int, value: Double): ujson.Value = {
+    val result = safeAppend(values.toList, index, value)
+
+    result match {
+      case Some(list) => ujson.Obj("result" -> ujson.Arr.from(list.map(ujson.Num(_))))
+      case None => ujson.Obj("result" -> ujson.Null)
+    }
+  }
+
+
   @cask.get("/")
   def ping() = "ok"
 
