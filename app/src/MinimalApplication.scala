@@ -88,6 +88,29 @@ object MinimalApplication extends cask.MainRoutes {
     }
   }
 
+  def mergeOptions[A](a: Option[List[A]], b: Option[List[A]]): Option[List[A]] =
+    for {
+      listA <- a
+      listB <- b
+    } yield listA ++ listB
+
+  @cask.postJson("/merge-options")
+  def mergeOptionsEndpoint(a: ujson.Value, b: ujson.Value): ujson.Value = {
+    def toOptList(v: ujson.Value): Option[List[Double]] =
+      if (v == ujson.Null) None
+      else Some(v.arr.map(_.num.toDouble).toList)
+
+    val optA = toOptList(a)
+    val optB = toOptList(b)
+
+    val result = mergeOptions(optA, optB)
+
+    result match {
+      case Some(list) => ujson.Obj("result" -> ujson.Arr.from(list.map(ujson.Num(_))))
+      case None => ujson.Obj("result" -> ujson.Null)
+    }
+  }
+
 
   @cask.get("/")
   def ping() = "ok"
