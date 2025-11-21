@@ -74,6 +74,20 @@ object MinimalApplication extends cask.MainRoutes {
     }
   }
 
+  def mean(xs: Seq[Double]): Option[Double] =
+    if (xs.isEmpty) None else Some(xs.sum / xs.length)
+
+  def variance(xs: Seq[Double]): Option[Double] =
+    mean(xs).flatMap(m => mean(xs.map(x => math.pow(x - m, 2))))
+
+  @cask.postJson("/variance")
+  def varianceEndpoint(values: Seq[Double]): ujson.Value = {
+    variance(values) match {
+      case Some(v) => ujson.Obj("result" -> ujson.Num(v))
+      case None => ujson.Obj("result" -> ujson.Null)
+    }
+  }
+
 
   @cask.get("/")
   def ping() = "ok"
