@@ -111,6 +111,22 @@ object MinimalApplication extends cask.MainRoutes {
     }
   }
 
+  def mojeMap[A, B, C](a: Option[A], b: Option[B])(f: (A, B) => C): Option[C] =
+    a.flatMap(aa => b.map(bb => f(aa, bb)))
+
+  @cask.postJson("/moje-map")
+  def mojeMapEndpoint(a: ujson.Value, b: ujson.Value): ujson.Value = {
+    val optA = if (a == ujson.Null) None else Some(a.num.toDouble)
+    val optB = if (b == ujson.Null) None else Some(b.num.toDouble)
+
+    val result = mojeMap(optA, optB)(_ + _)
+
+    result match {
+      case Some(sum) => ujson.Obj("result" -> ujson.Num(sum))
+      case None => ujson.Obj("result" -> ujson.Null)
+    }
+  }
+
 
   @cask.get("/")
   def ping() = "ok"
