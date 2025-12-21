@@ -58,6 +58,87 @@ object MinimalApplication extends cask.MainRoutes {
     ujson.Obj("result" -> ujson.Arr.from(rows))
   }
 
+
+  def safeAppend[A](xs: List[A], idx: Int, x: A): Option[List[A]] =
+    if (idx >= 0 && idx <= xs.length)
+      Some(xs.take(idx) ++ (x :: xs.drop(idx)))
+    else None
+
+  @cask.postJson("/safe-append")
+  def safeAppendEndpoint(values: Seq[Double], index: Int, value: Double): ujson.Value = {
+    val result = safeAppend(values.toList, index, value)
+
+    result match {
+      case Some(list) => ujson.Obj("result" -> ujson.Arr.from(list.map(ujson.Num(_))))
+      case None => ujson.Obj("result" -> ujson.Null)
+    }
+  }
+
+  def mean(xs: Seq[Double]): Option[Double] =
+    if (xs.isEmpty) None else Some(xs.sum / xs.length)
+
+  def variance(xs: Seq[Double]): Option[Double] =
+    mean(xs).flatMap(m => mean(xs.map(x => math.pow(x - m, 2))))
+
+  @cask.postJson("/variance")
+  def varianceEndpoint(values: Seq[Double]): ujson.Value = {
+    variance(values) match {
+      case Some(v) => ujson.Obj("result" -> ujson.Num(v))
+      case None => ujson.Obj("result" -> ujson.Null)
+    }
+  }
+
+  def mergeOptions[A](a: Option[List[A]], b: Option[List[A]]): Option[List[A]] =
+    for {
+      listA <- a
+      listB <- b
+    } yield listA ++ listB
+
+  @cask.postJson("/merge-options")
+  def mergeOptionsEndpoint(a: ujson.Value, b: ujson.Value): ujson.Value = {
+    def toOptList(v: ujson.Value): Option[List[Double]] =
+      if (v == ujson.Null) None
+      else Some(v.arr.map(_.num.toDouble).toList)
+
+    val optA = toOptList(a)
+    val optB = toOptList(b)
+
+    val result = mergeOptions(optA, optB)
+
+    result match {
+      case Some(list) => ujson.Obj("result" -> ujson.Arr.from(list.map(ujson.Num(_))))
+      case None => ujson.Obj("result" -> ujson.Null)
+    }
+  }
+
+  def mojeMap[A, B, C](a: Option[A], b: Option[B])(f: (A, B) => C): Option[C] =
+    a.flatMap(aa => b.map(bb => f(aa, bb)))
+
+  @cask.postJson("/moje-map")
+  def mojeMapEndpoint(a: ujson.Value, b: ujson.Value): ujson.Value = {
+    val optA = if (a == ujson.Null) None else Some(a.num.toDouble)
+    val optB = if (b == ujson.Null) None else Some(b.num.toDouble)
+
+    val result = mojeMap(optA, optB)(_ + _)
+
+    result match {
+      case Some(sum) => ujson.Obj("result" -> ujson.Num(sum))
+      case None => ujson.Obj("result" -> ujson.Null)
+    }
+  }
+
+  def meanEither(xs: Seq[Double]): Either[String, Double] =
+    if (xs.isEmpty) Left("Empty list")
+    else Right(xs.sum / xs.length)
+
+  @cask.postJson("/mean-either")
+  def meanEitherEndpoint(values: Seq[Double]): ujson.Value = {
+    meanEither(values) match {
+      case Right(mean) => ujson.Obj("result" -> ujson.Num(mean))
+      case Left(error) => ujson.Obj("error" -> ujson.Str(error))
+    }
+  }
+
   @cask.get("/")
   def ping() = "ok"
 
