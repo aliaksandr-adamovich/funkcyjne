@@ -2,6 +2,7 @@ package app
 
 import cask.*
 import scala.annotation.tailrec
+import app.{MyList, MyNil, MyCons}
 
 object MinimalApplication extends cask.MainRoutes {
 
@@ -56,6 +57,42 @@ object MinimalApplication extends cask.MainRoutes {
     require(a.length == b.length, "Lists must have equal length")
     val rows = a.zip(b).map { case (x, y) => ujson.Arr(ujson.Num(x * x), ujson.Num(y * y)) }
     ujson.Obj("result" -> ujson.Arr.from(rows))
+  }
+
+  @cask.postJson("/tail")
+  def tailEndpoint(values: Seq[Double]): ujson.Value = {
+    val list = MyList(values)
+    val result = list.tail.toScalaList
+    ujson.Obj("result" -> ujson.Arr.from(result.map(ujson.Num(_))))
+  }
+
+  @cask.postJson("/drop")
+  def dropEndpoint(values: Seq[Double], n: Int): ujson.Value = {
+    val list = MyList(values)
+    val result = list.drop(n).toScalaList
+    ujson.Obj("result" -> ujson.Arr.from(result.map(ujson.Num(_))))
+  }
+
+  @cask.postJson("/drop-while")
+  def dropWhileEndpoint(values: Seq[Double], threshold: Double): ujson.Value = {
+    val list = MyList(values)
+    val result = list.dropWhile(_ < threshold).toScalaList
+    ujson.Obj("result" -> ujson.Arr.from(result.map(ujson.Num(_))))
+  }
+
+  @cask.postJson("/fold-left")
+  def foldLeftEndpoint(values: Seq[Double], init: Double): ujson.Value = {
+    val list = MyList(values)
+    val result = MyList.foldLeft(list, init)(_ + _)
+    ujson.Obj("result" -> ujson.Num(result))
+  }
+
+  @cask.postJson("/concat")
+  def concatEndpoint(a: Seq[Double], b: Seq[Double]): ujson.Value = {
+    val listA = MyList(a)
+    val listB = MyList(b)
+    val result = MyList.concatenate(listA, listB).toScalaList
+    ujson.Obj("result" -> ujson.Arr.from(result.map(ujson.Num(_))))
   }
 
   @cask.get("/")
